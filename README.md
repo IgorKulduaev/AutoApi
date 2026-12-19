@@ -1,9 +1,6 @@
 # AutoSalesApi
 
 REST API для системы продаж автомобилей (AutoSales), реализованный на ASP.NET Core Web API (net10.0).
-
-Архитектура построена по образцу [rakdav/RestAPI](https://github.com/rakdav/RestAPI.git): контроллеры + сервисы с абстракциями, EF Core DbContext, Swagger.
-
 ## Структура
 
 ```
