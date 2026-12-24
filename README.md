@@ -1,13 +1,7 @@
 # AutoSalesApi
 
-REST API для системы продаж автомобилей **AutoSalesApp** (репозиторий
-[IgorKulduaev/AvtoProject](https://github.com/IgorKulduaev/AvtoProject)), реализованный на
-ASP.NET Core Web API (net10.0) с базой **PostgreSQL** и контекстом, сгенерированным
-через `Scaffold-DbContext` (`Npgsql.EntityFrameworkCore.PostgreSQL`).
-
-Проект повторяет структуру и набор эндпоинтов
-[IgorKulduaev/AutoApi](https://github.com/IgorKulduaev/AutoApi), но переведён с SQLite на
-PostgreSQL и приведён к актуальной модели данных `AvtoProject`.
+REST API для системы продаж автомобилей, реализованный на
+ASP.NET Core Web API (net10.0) с базой **PostgreSQL**
 
 ## Структура
 
