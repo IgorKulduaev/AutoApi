@@ -114,45 +114,7 @@ docker compose up -d      # поднять БД (схема и данные со
 docker compose ps         # дождаться статуса healthy
 ```
 
-> В образе `postgres:latest` (PostgreSQL 18+) данные лежат в `/var/lib/postgresql/<major>/docker`,
-> поэтому каталог `pg_data` монтируется в `/var/lib/postgresql`, а не в `/var/lib/postgresql/data`
-> (старый путь образ отвергает с ошибкой).
 
-Если база уже существует, но пустая, API создаст схему сам при старте (`EnsureCreated`).
-Демонстрационные данные при этом не добавляются — они есть только в `db/init/02_seed.sql`.
-
-## Генерация контекста (Scaffold-DbContext)
-
-Контекст и сущности получены из работающей базы:
-
-```bash
-dotnet ef dbcontext scaffold "Host=localhost;Port=6432;Database=first_db;Username=user;Password=secret" \
-  Npgsql.EntityFrameworkCore.PostgreSQL \
-  --project AutoSalesApi --startup-project AutoSalesApi \
-  --context AutoSalesDbContext \
-  --context-namespace AutoSalesApi.Models.Data \
-  --namespace AutoSalesApi.Models \
-  --output-dir Models --context-dir Models/Data \
-  --no-onconfiguring
-```
-
-Эквивалент для консоли диспетчера пакетов Visual Studio (строка подключения из задания —
-локальный PostgreSQL на порту 5432):
-
-```powershell
-Scaffold-DbContext "Host=localhost;Port=5432;Database=usersdb;Username=postgres;Password=123456789" `
-  Npgsql.EntityFrameworkCore.PostgreSQL `
-  -Project AutoSalesApi -StartupProject AutoSalesApi `
-  -Context AutoSalesDbContext -ContextNamespace AutoSalesApi.Models.Data `
-  -Namespace AutoSalesApi.Models -OutputDir Models -ContextDir Models/Data `
-  -NoOnConfiguring
-```
-
-После генерации в сущностях вручную:
-
-* `Client.Fio` переименовано в `Client.FIO` (как в базовом проекте `AvtoProject`);
-* строковым свойствам возвращены значения по умолчанию `string.Empty` (как в базовом проекте);
-* добавлены атрибуты валидации `[Required]` и `[Range]` (как в `AutoApi`).
 
 ## Запуск
 
