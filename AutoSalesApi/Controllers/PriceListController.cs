@@ -12,10 +12,10 @@ public class PriceListController : ControllerBase
     private readonly PriceListService service;
     private readonly ModelService modelService;
 
-    public PriceListController(PriceListService _service, ModelService _modelService)
+    public PriceListController(PriceListService service, ModelService modelService)
     {
-        service = _service;
-        modelService = _modelService;
+        this.service = service;
+        this.modelService = modelService;
     }
 
     [HttpGet]

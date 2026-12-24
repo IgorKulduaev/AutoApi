@@ -1,4 +1,3 @@
-using AutoSalesApi.Models;
 using AutoSalesApi.Models.Abstractions;
 using AutoSalesApi.Models.Data;
 using AutoSalesApi.Models.Dto;
@@ -22,7 +21,7 @@ public class OrderService : AbstractionService, ICommonService<Order, int>
             if (model.OrderDate == default)
                 model.OrderDate = DateTime.Now;
 
-            // Если стоимость не передана, рассчитываем по прейскуранту модели.
+            // Если стоимость не передана, рассчитываем её по прейскуранту модели.
             if (model.TotalCost == 0)
             {
                 var price = db.PriceLists.FirstOrDefault(p => p.ModelId == model.ModelId);
@@ -80,15 +79,13 @@ public class OrderService : AbstractionService, ICommonService<Order, int>
     public async Task<IEnumerable<OrderItem>> GetItems()
     {
         return await db.Orders
-            .Include(o => o.Client)
-            .Include(o => o.Model)
             .OrderBy(o => o.OrderId)
             .Select(o => new OrderItem
             {
                 OrderId = o.OrderId,
                 OrderNumber = o.OrderNumber,
-                ClientFio = o.Client!.FIO,
-                ModelName = o.Model!.ModelName,
+                ClientFio = o.Client.FIO,
+                ModelName = o.Model.ModelName,
                 OrderDate = o.OrderDate,
                 TotalCost = o.TotalCost
             })
@@ -98,7 +95,6 @@ public class OrderService : AbstractionService, ICommonService<Order, int>
     public async Task<IEnumerable<ModelWithPrice>> GetModelsWithPrice()
     {
         return await db.Models
-            .Include(m => m.PriceList)
             .Where(m => m.PriceList != null)
             .OrderBy(m => m.ModelName)
             .Select(m => new ModelWithPrice
@@ -121,7 +117,7 @@ public class OrderService : AbstractionService, ICommonService<Order, int>
             .ToListAsync();
 
         var max = numbers
-            .Select(n => int.TryParse(n[1..], out var v) ? v : 0)
+            .Select(n => int.TryParse(n[1..], out var value) ? value : 0)
             .DefaultIfEmpty(0)
             .Max();
 

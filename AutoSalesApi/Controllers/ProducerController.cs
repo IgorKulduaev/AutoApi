@@ -14,11 +14,11 @@ public class ProducerController : ControllerBase
     private readonly IMemoryCache memoryCache;
     private const string CacheKey = "producers_page";
 
-    public ProducerController(ProducerService _service, ILogger<ProducerController> _logger, IMemoryCache _memoryCache)
+    public ProducerController(ProducerService service, ILogger<ProducerController> logger, IMemoryCache memoryCache)
     {
-        service = _service;
-        logger = _logger;
-        memoryCache = _memoryCache;
+        this.service = service;
+        this.logger = logger;
+        this.memoryCache = memoryCache;
     }
 
     [HttpGet]
@@ -37,7 +37,8 @@ public class ProducerController : ControllerBase
         }
 
         var stats = memoryCache.GetCurrentStatistics();
-        logger.LogInformation($"Memory cache. Total hits: {stats?.TotalHits}. Estimated size: {stats?.CurrentEstimatedSize}.");
+        logger.LogInformation("Memory cache. Total hits: {Hits}. Estimated size: {Size}.",
+            stats?.TotalHits, stats?.CurrentEstimatedSize);
         return Ok(cachedValue ?? Enumerable.Empty<Producer>());
     }
 

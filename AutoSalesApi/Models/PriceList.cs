@@ -1,8 +1,10 @@
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace AutoSalesApi.Models;
 
-public class PriceList
+public partial class PriceList
 {
     public int PriceId { get; set; }
 
@@ -20,7 +22,5 @@ public class PriceList
     [Range(0, double.MaxValue)]
     public decimal TransportCost { get; set; }
 
-    public Model? Model { get; set; }
-
-    public decimal TotalCost => Price + PrepCost + TransportCost;
+    public virtual Model Model { get; set; } = null!;
 }

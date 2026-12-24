@@ -10,9 +10,9 @@ public class ReportController : ControllerBase
 {
     private readonly ReportService service;
 
-    public ReportController(ReportService _service)
+    public ReportController(ReportService service)
     {
-        service = _service;
+        this.service = service;
     }
 
     // Список доступных отчётов.

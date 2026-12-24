@@ -1,4 +1,3 @@
-using AutoSalesApi.Models;
 using AutoSalesApi.Models.Abstractions;
 using AutoSalesApi.Models.Data;
 using Microsoft.EntityFrameworkCore;
@@ -76,7 +75,7 @@ public class ModelService : AbstractionService, ICommonService<Model, int>
             .ToListAsync();
     }
 
-    // Создание модели вместе с прейскурантом и связями с поставщиками (аналог ModelViewModel.AddModel).
+    // Создание модели вместе с прейскурантом и связями с поставщиками (как в ModelViewModel.AddModel).
     public bool CreateWithDetails(Model model, PriceList? priceList, IEnumerable<int> producerIds)
     {
         return DoAction(() =>
@@ -97,7 +96,6 @@ public class ModelService : AbstractionService, ICommonService<Model, int>
         });
     }
 
-    // Обновление связей модели с поставщиками.
     public bool UpdateOffers(int id, IEnumerable<int> producerIds)
     {
         return DoAction(() =>

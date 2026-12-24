@@ -11,9 +11,9 @@ public class OrderController : ControllerBase
 {
     private readonly OrderService service;
 
-    public OrderController(OrderService _service)
+    public OrderController(OrderService service)
     {
-        service = _service;
+        this.service = service;
     }
 
     [HttpGet]

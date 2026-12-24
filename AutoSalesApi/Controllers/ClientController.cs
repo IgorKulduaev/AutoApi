@@ -10,9 +10,9 @@ public class ClientController : ControllerBase
 {
     private readonly ClientService service;
 
-    public ClientController(ClientService _service)
+    public ClientController(ClientService service)
     {
-        service = _service;
+        this.service = service;
     }
 
     [HttpGet]

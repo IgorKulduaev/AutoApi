@@ -1,0 +1,20 @@
+services:
+  db_test:
+    image: postgres:latest
+    container_name: db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: first_db
+    ports:
+      - 6432:5432
+    volumes:
+      # postgres:latest — это 18+, где данные лежат в /var/lib/postgresql/<major>/docker,
+      # поэтому монтируется каталог целиком (старый путь /var/lib/postgresql/data образ отвергает).
+      - ./pg_data:/var/lib/postgresql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d first_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

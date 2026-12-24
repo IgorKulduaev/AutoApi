@@ -1,8 +1,10 @@
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace AutoSalesApi.Models;
 
-public class Producer
+public partial class Producer
 {
     public int ProducerId { get; set; }
 
@@ -18,5 +20,5 @@ public class Producer
 
     public string? Website { get; set; }
 
-    public ICollection<Offer> Offers { get; set; } = new List<Offer>();
+    public virtual ICollection<Offer> Offers { get; set; } = new List<Offer>();
 }

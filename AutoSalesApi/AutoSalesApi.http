@@ -44,7 +44,7 @@ DELETE {{AutoSalesApi_HostAddress}}/api/producer/6
 GET {{AutoSalesApi_HostAddress}}/api/model/all
 Accept: application/json
 
-### Модель по id
+### Модель по id (с прейскурантом и поставщиками)
 GET {{AutoSalesApi_HostAddress}}/api/model/1
 Accept: application/json
 
@@ -76,7 +76,7 @@ PUT {{AutoSalesApi_HostAddress}}/api/model/1/offers
 Content-Type: application/json
 
 {
-  "producerIds": [1, 5]
+  "producerIds": [1, 2]
 }
 
 ### Все клиенты

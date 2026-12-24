@@ -49,7 +49,7 @@ public class ReportService
                 p.Phone,
                 p.Email,
                 ModelsCount = p.Offers.Select(o => o.ModelId).Distinct().Count(),
-                SoldCount = p.Offers.SelectMany(o => o.Model!.Orders).Count()
+                SoldCount = p.Offers.SelectMany(o => o.Model.Orders).Count()
             })
             .OrderBy(x => x.CompanyName)
             .ToListAsync();
@@ -59,7 +59,7 @@ public class ReportService
             Headers = new[] { "Название фирмы", "Телефон", "Email", "Моделей предлагает", "Продано автомобилей" },
             Rows = data.Select(x => (IReadOnlyList<string>)new[]
             {
-                x.CompanyName, x.Phone, x.Email ?? "", x.ModelsCount.ToString(), x.SoldCount.ToString()
+                x.CompanyName, x.Phone, x.Email, x.ModelsCount.ToString(), x.SoldCount.ToString()
             }).ToList()
         };
     }
@@ -111,7 +111,7 @@ public class ReportService
                 c.Address,
                 Orders = c.Orders
                     .OrderBy(o => o.OrderDate)
-                    .Select(o => new { o.OrderDate, ModelName = o.Model!.ModelName, o.TotalCost })
+                    .Select(o => new { o.OrderDate, ModelName = o.Model.ModelName, o.TotalCost })
                     .ToList()
             })
             .OrderBy(x => x.FIO)

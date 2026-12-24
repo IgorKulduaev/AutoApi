@@ -5,9 +5,14 @@ using Microsoft.Extensions.Caching.Memory;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers()
+builder.Services.AddControllers(options =>
+    {
+        // Навигационные свойства scaffold-сущностей не должны считаться обязательными в запросах.
+        options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+    })
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles);
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -17,8 +22,8 @@ builder.Services.AddSingleton<IMemoryCache>(new MemoryCache(new MemoryCacheOptio
     SizeLimit = 50
 }));
 
-builder.Services.AddDbContext<AutoSalesDbContext>(opt =>
-    opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<AutoSalesDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<ProducerService>();
 builder.Services.AddScoped<ModelService>();
@@ -32,12 +37,12 @@ builder.Services.AddResponseCaching();
 
 var app = builder.Build();
 
-// Создаём схему SQLite и наполняем демонстрационными данными при первом запуске.
+// Если база пустая (например, только создана), создаём схему по модели.
+// При запуске с docker-compose схема и демо-данные уже созданы скриптами из db/init.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AutoSalesDbContext>();
     db.Database.EnsureCreated();
-    SeedData.Insert(db);
 }
 
 if (app.Environment.IsDevelopment())

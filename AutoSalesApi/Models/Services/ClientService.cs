@@ -1,4 +1,3 @@
-using AutoSalesApi.Models;
 using AutoSalesApi.Models.Abstractions;
 using AutoSalesApi.Models.Data;
 using Microsoft.EntityFrameworkCore;

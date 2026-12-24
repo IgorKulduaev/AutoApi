@@ -1,6 +1,9 @@
+﻿using System;
+using System.Collections.Generic;
+
 namespace AutoSalesApi.Models;
 
-public class Offer
+public partial class Offer
 {
     public int OfferId { get; set; }
 
@@ -8,7 +11,7 @@ public class Offer
 
     public int ModelId { get; set; }
 
-    public Producer? Producer { get; set; }
+    public virtual Model Model { get; set; } = null!;
 
-    public Model? Model { get; set; }
+    public virtual Producer Producer { get; set; } = null!;
 }

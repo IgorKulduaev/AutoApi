@@ -23,10 +23,10 @@ public class ModelController : ControllerBase
     private readonly ModelService service;
     private readonly ProducerService producerService;
 
-    public ModelController(ModelService _service, ProducerService _producerService)
+    public ModelController(ModelService service, ProducerService producerService)
     {
-        service = _service;
-        producerService = _producerService;
+        this.service = service;
+        this.producerService = producerService;
     }
 
     [HttpGet]

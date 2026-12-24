@@ -1,14 +1,24 @@
-## .NET build output
-**/bin/
-**/obj/
-
-## SQLite database (created at runtime)
-autosales.db
-autosales.db-shm
-autosales.db-wal
+## Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
 
 ## IDE
 .vs/
 .vscode/
 .idea/
-*.user
+*.suo
+
+## Database volume (docker compose)
+pg_data/
+
+## Local databases
+*.db
+*.db-shm
+*.db-wal
+
+## OS
+.DS_Store
+Thumbs.db

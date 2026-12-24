@@ -1,8 +1,10 @@
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace AutoSalesApi.Models;
 
-public class Client
+public partial class Client
 {
     public int ClientId { get; set; }
 
@@ -13,5 +15,5 @@ public class Client
 
     public string Address { get; set; } = string.Empty;
 
-    public ICollection<Order> Orders { get; set; } = new List<Order>();
+    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 }

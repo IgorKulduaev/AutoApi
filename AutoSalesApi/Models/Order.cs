@@ -1,8 +1,10 @@
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace AutoSalesApi.Models;
 
-public class Order
+public partial class Order
 {
     public int OrderId { get; set; }
 
@@ -17,7 +19,7 @@ public class Order
 
     public decimal TotalCost { get; set; }
 
-    public Client? Client { get; set; }
+    public virtual Client Client { get; set; } = null!;
 
-    public Model? Model { get; set; }
+    public virtual Model Model { get; set; } = null!;
 }

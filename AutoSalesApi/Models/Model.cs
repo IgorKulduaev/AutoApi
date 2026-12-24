@@ -1,8 +1,10 @@
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace AutoSalesApi.Models;
 
-public class Model
+public partial class Model
 {
     public int ModelId { get; set; }
 
@@ -22,9 +24,9 @@ public class Model
 
     public string Transmission { get; set; } = string.Empty;
 
-    public PriceList? PriceList { get; set; }
+    public virtual ICollection<Offer> Offers { get; set; } = new List<Offer>();
 
-    public ICollection<Offer> Offers { get; set; } = new List<Offer>();
+    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 
-    public ICollection<Order> Orders { get; set; } = new List<Order>();
+    public virtual PriceList? PriceList { get; set; }
 }

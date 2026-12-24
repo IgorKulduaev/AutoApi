@@ -1,4 +1,3 @@
-using AutoSalesApi.Models;
 using AutoSalesApi.Models.Abstractions;
 using AutoSalesApi.Models.Data;
 using AutoSalesApi.Models.Dto;
@@ -63,13 +62,12 @@ public class PriceListService : AbstractionService, ICommonService<PriceList, in
     public async Task<IEnumerable<PriceListItem>> GetItems()
     {
         return await db.PriceLists
-            .Include(p => p.Model)
             .OrderBy(p => p.PriceId)
             .Select(p => new PriceListItem
             {
                 PriceId = p.PriceId,
                 ModelId = p.ModelId,
-                ModelName = p.Model!.ModelName,
+                ModelName = p.Model.ModelName,
                 YearOfManufacture = p.YearOfManufacture,
                 Price = p.Price,
                 PrepCost = p.PrepCost,
